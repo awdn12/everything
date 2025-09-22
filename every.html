@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Love Story</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Noto+Sans+JP:wght@100..900&family=Shrikhand&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', serif;
+      line-height: 1.6;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: black;
+    }
+
+    /* Slideshow kedip cepat */
+.slide {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px) brightness(0.9);
+  opacity: 0;
+  animation: flashSlide 2s infinite steps(1, end);
+}
+
+.slide1 { background-image: url('img/img1.png'); animation-delay: 0s; }
+.slide2 { background-image: url('img/img2.png'); animation-delay: 0.5s; }
+.slide3 { background-image: url('img/img3.jpg'); animation-delay: 0.5s; }
+.slide4 { background-image: url('img/img4.jpg'); animation-delay: 0.5s; }
+.slide5 { background-image: url('img/img5.jpg'); animation-delay: 0.5s; }
+.slide6 { background-image: url('img/img6.jpg'); animation-delay: 0.5s; }
+.slide7 { background-image: url('img/img7.jpg'); animation-delay: 1s; }
+.slide8 { background-image: url('img/img8.jpg'); animation-delay: 1.5s; }
+
+@keyframes flashSlide {
+  0%   { opacity: 1; }  /* langsung muncul */
+  25%  { opacity: 0; }  /* langsung mati */
+  100% { opacity: 0; }
+}
+
+
+    .hero-content {
+      text-align: center;
+      color: white;
+      z-index: 5;
+      position: relative;
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    .love-quote {
+      font-size: 1.3rem;
+      font-family: "AlanSans", sans-serif;
+      opacity: 0.9;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+   
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.6); }
+      50% { transform: scale(1.1); box-shadow: 0 0 20px 10px rgba(255,255,255,0.2); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.6); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .love-quote { font-size: 1.1rem; }
+      .playlist-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .playlist-title { font-size: 2rem; }
+      .love-quote { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Slideshow Background -->
+    <div class="slide slide1"></div>
+    <div class="slide slide2"></div>
+    <div class="slide slide3"></div>
+    <div class="slide slide4"></div>
+    <div class="slide slide5"></div>
+    <div class="slide slide6"></div>
+    <div class="slide slide7"></div>
+    <div class="slide slide8"></div>
+
+    <div class="hero-content">
+      <p class="love-quote">"Everything u Are - Hindia"</p>
+    </div>
+  </section>
+
+ 
+
+  <!-- Audio Player -->
+  <audio id="backgroundMusic" preload="auto" loop>
+    <source src="everything-u-are.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung pemutar audio.
+  </audio>
+
+  <!-- Music Control Button -->
+  <div id="musicControl" style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+    <span id="musicIcon" style="font-size: 1.5rem; color: white;">🎵</span>
+  </div>
+
+  <script>
+    const audio = document.getElementById('backgroundMusic');
+    const musicControl = document.getElementById('musicControl');
+    const musicIcon = document.getElementById('musicIcon');
+    let isPlaying = false;
+    let userInteracted = false;
+
+    function startMusic() {
+      if (!userInteracted) return;
+      audio.volume = 0.6;
+      audio.play().then(() => {
+        isPlaying = true;
+        musicIcon.textContent = '🎵';
+        musicControl.style.animation = 'pulse 2s infinite ease-in-out';
+      }).catch(err => console.log('Audio autoplay prevented:', err));
+    }
+    function toggleMusic() {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        musicIcon.textContent = '🔇';
+        musicControl.style.animation = 'none';
+      } else { startMusic(); }
+    }
+    musicControl.addEventListener('click', toggleMusic);
+
+    function handleUserInteraction() {
+      if (!userInteracted) {
+        userInteracted = true;
+        startMusic();
+        document.removeEventListener('click', handleUserInteraction);
+        document.removeEventListener('touchstart', handleUserInteraction);
+        document.removeEventListener('keydown', handleUserInteraction);
+      }
+    }
+    document.addEventListener('click', handleUserInteraction);
+    document.addEventListener('touchstart', handleUserInteraction);
+    document.addEventListener('keydown', handleUserInteraction);
+  </script>
+</body>
+</html>
